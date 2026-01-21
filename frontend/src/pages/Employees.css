@@ -1,0 +1,10 @@
+.employees-page {
+  padding: 20px 0;
+}
+
+.table-footer {
+  padding: 16px;
+  border-top: 1px solid #f3f4f6;
+  background-color: #f9fafb;
+  border-radius: 0 0 12px 12px;
+}
