@@ -92,9 +92,9 @@ DATABASE_PATH=hrms.db
 python main.py
 ```
 
-The API will be available at `http://localhost:8000`
-- API Documentation: `http://localhost:8000/docs`
-- Alternative docs: `http://localhost:8000/redoc`
+The API will be available at `https://human-resource-management-system-backend-snpw.onrender.com`
+- API Documentation: `https://human-resource-management-system-backend-snpw.onrender.com/docs`
+- Alternative docs: `https://human-resource-management-system-backend-snpw.onrender.com/redoc`
 
 ### Frontend Setup
 
@@ -110,7 +110,7 @@ npm install
 
 3. Create a `.env` file:
 ```bash
-REACT_APP_API_URL=http://localhost:8000
+REACT_APP_API_URL=https://human-resource-management-system-backend-snpw.onrender.com
 ```
 
 4. Start the development server:
@@ -118,7 +118,7 @@ REACT_APP_API_URL=http://localhost:8000
 npm start
 ```
 
-The application will open at `http://localhost:3000`
+The application will open at `https://hrms-lite1.netlify.app/`
 
 ## 📁 Project Structure
 
@@ -184,7 +184,7 @@ Human Resource Management System/
 1. Connect your GitHub repository
 2. Set build command: `npm run build`
 3. Set publish directory: `build`
-4. Add environment variable: `REACT_APP_API_URL=<your-backend-url>`
+4. Add environment variable: `REACT_APP_API_URL=https://human-resource-management-system-backend-snpw.onrender.com`
 5. Deploy!
 
 ## 🎨 UI Features
