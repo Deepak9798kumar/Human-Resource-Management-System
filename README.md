@@ -29,9 +29,9 @@ A modern, full-stack Human Resource Management System built with React and FastA
 
 ## 🚀 Live Demo
 
-- **Frontend**: [Your Vercel URL]
-- **Backend API**: [Your Render/Railway URL]
-- **API Documentation**: [Your Backend URL]/docs
+- **Frontend**: https://hrms-lite1.netlify.app/
+- **Backend API**: https://human-resource-management-system-backend-snpw.onrender.com
+- **API Documentation**: https://human-resource-management-system-backend-snpw.onrender.com/docs
 
 ## 🛠️ Tech Stack
 
