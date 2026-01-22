@@ -1,6 +1,6 @@
 # HRMS Lite - Human Resource Management System
 
-A modern, full-stack Human Resource Management System built with React and FastAPI. This application provides essential HR functionalities including employee management and attendance tracking.
+A modern, full-stack Human Resource Management System built with React and Django. This application provides essential HR functionalities including employee management and attendance tracking.
 
 
 
@@ -44,10 +44,10 @@ A modern, full-stack Human Resource Management System built with React and FastA
 - **Styling**: Custom CSS with modern design
 
 ### Backend
-- **Framework**: FastAPI
-- **Database**: SQLite (Production: PostgreSQL recommended)
-- **Validation**: Pydantic
-- **Server**: Uvicorn
+- **Framework**: Django 4.2, Django REST Framework
+- **Database**: SQLite (local/dev), PostgreSQL (production)
+- **Validation**: Django/DRF serializers
+- **Server**: Gunicorn (production), Django dev server (local)
 - **CORS**: Enabled for cross-origin requests
 
 ## 📋 Prerequisites
@@ -81,20 +81,23 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-4. Create a `.env` file (optional):
+4. Create a `.env` file (see .env.example):
 ```bash
-PORT=8000
-DATABASE_PATH=hrms.db
+DATABASE_URL=postgresql://<user>:<password>@<host>:5432/<db_name>
 ```
 
-5. Run the backend server:
+5. Run migrations:
 ```bash
-python main.py
+python manage.py migrate
+```
+
+6. Run the backend server:
+```bash
+python manage.py runserver
 ```
 
 The API will be available at `https://human-resource-management-system-backend-snpw.onrender.com`
-- API Documentation: `https://human-resource-management-system-backend-snpw.onrender.com/docs`
-- Alternative docs: `https://human-resource-management-system-backend-snpw.onrender.com/redoc`
+- API Documentation: `https://human-resource-management-system-backend-snpw.onrender.com/docs` (Swagger) and `/redoc` (ReDoc)
 
 ### Frontend Setup
 
@@ -125,7 +128,9 @@ The application will open at `https://hrms-lite1.netlify.app/`
 ```
 Human Resource Management System/
 ├── backend/
-│   ├── main.py              # FastAPI application
+│   ├── manage.py            # Django project entrypoint
+│   ├── hrms/                # Django project settings
+│   ├── api/                 # Django app (models, views, serializers)
 │   ├── requirements.txt     # Python dependencies
 │   ├── .env.example        # Environment variables example
 │   └── .gitignore
@@ -155,28 +160,28 @@ Human Resource Management System/
 ## 🔌 API Endpoints
 
 ### Employees
-- `GET /api/employees` - Get all employees
-- `GET /api/employees/{employee_id}` - Get employee by ID
-- `POST /api/employees` - Create new employee
-- `DELETE /api/employees/{employee_id}` - Delete employee
+- `GET /api/employees/` - Get all employees
+- `GET /api/employees/{employee_id}/` - Get employee by ID
+- `POST /api/employees/` - Create new employee
+- `DELETE /api/employees/{employee_id}/` - Delete employee
 
 ### Attendance
-- `GET /api/attendance` - Get all attendance records (with filters)
-- `POST /api/attendance` - Mark attendance
-- `GET /api/attendance/employee/{employee_id}/summary` - Get employee summary
+- `GET /api/attendance/` - Get all attendance records (with filters)
+- `POST /api/attendance/` - Mark attendance
+- `GET /api/attendance/employee/{employee_id}/summary/` - Get employee summary
 
 ### Dashboard
-- `GET /api/dashboard/stats` - Get dashboard statistics
+- `GET /api/dashboard/stats/` - Get dashboard statistics
 
 ## 🚢 Deployment
 
-### Backend Deployment (Render/Railway)
+### Backend Deployment (Render)
 
 1. Create a new Web Service
 2. Connect your GitHub repository
 3. Set build command: `pip install -r requirements.txt`
-4. Set start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variables if needed
+4. Set start command: `python manage.py migrate && gunicorn hrms.wsgi:application --bind 0.0.0.0:$PORT --workers 2`
+5. Add environment variable: `DATABASE_URL` (from your Render PostgreSQL service)
 6. Deploy!
 
 ### Frontend Deployment (Vercel/Netlify)
@@ -269,7 +274,7 @@ Developed as part of a full-stack development assessment.
 
 ## 🙏 Acknowledgments
 
-- FastAPI for the excellent Python web framework
+- Django & Django REST Framework for the robust backend
 - React team for the amazing frontend library
 - Lucide React for beautiful icons
 
